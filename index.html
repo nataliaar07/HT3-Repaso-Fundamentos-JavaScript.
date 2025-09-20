@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla de Multiplicar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #82cbd6;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    form {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #cbcf94;
+      display: inline-block;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+
+    button {
+      background-color: #e6a653;
+      color: rgb(255, 255, 255);
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #d6877e;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 5px;
+      display: inline-block;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <h2>Tabla de Multiplicar Natalia Andrade</h2>
+
+  <form id="formulario">
+    <label>coloca un numero unicamente del 1 al 10:</label>
+    <input type="number" id="numero">
+    <button type="submit"> respuesta</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formulario").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let n = parseInt(document.getElementById("numero").value);
+      let res = document.getElementById("resultado");
+      res.innerHTML = "";
+
+      if (isNaN(n) || n < 1 || n > 10) {
+        res.innerHTML = "<span style='color:red;'>Error: ingresa un número entre 1 y 10.</span>";
+      } else {
+        let suma = 0;
+        for (let i = 1; i <= 10; i++) {
+          let r = n * i;
+          res.innerHTML += n + " x " + i + " = " + r + "<br>";
+          suma += r;
+        }
+        res.innerHTML += "<br><b>Suma total = " + suma + "</b>";
+      }
+    });
+  </script>
+</body>
+</html>
